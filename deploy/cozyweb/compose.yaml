@@ -1,0 +1,34 @@
+services:
+  filebrowser:
+    image: gtstef/filebrowser:2.0.2-stable-slim
+    container_name: filebrowser
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    pids_limit: 128
+    mem_limit: 128m
+    mem_reservation: 32m
+    environment:
+      TZ: Asia/Shanghai
+      FILEBROWSER_CONFIG: /home/filebrowser/data/config.yaml
+    volumes:
+    - ${COZYWEB_STATE_DIR:-./state}/data:/home/filebrowser/data
+    - ${COZYWEB_STATE_DIR:-./state}/files:/folder
+    - ${COZYWEB_STATE_DIR:-./state}/important:/folder/重要文件
+    tmpfs:
+    - /tmp:size=32m,mode=1777
+    ports:
+    - 127.0.0.1:8081:80
+    networks:
+    - filebrowser_private
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+networks:
+  filebrowser_private:
+    name: filebrowser_private

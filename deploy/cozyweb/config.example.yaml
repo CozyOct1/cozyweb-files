@@ -1,0 +1,39 @@
+http:
+  port: 80
+  listen: 0.0.0.0
+  baseURL: /
+server:
+  database:
+    path: /home/filebrowser/data/database.sqlite
+  cacheDir: /home/filebrowser/data/tmp
+  disableUpdateCheck: true
+  sources:
+  - name: 私人文件
+    path: /folder
+    config:
+      defaultEnabled: true
+      defaultPermissions:
+        view: true
+        download: true
+        modify: true
+        create: true
+        delete: true
+  logging:
+  - output: stdout
+    levels: info|warning|error
+auth:
+  adminUsername: admin
+  methods:
+    password:
+      enabled: true
+      signup: false
+      enforcedOtp: false
+userDefaults:
+  account:
+    permissions:
+      admin: false
+      api: false
+      share: false
+      realtime: false
+frontend:
+  name: CozyWeb Files

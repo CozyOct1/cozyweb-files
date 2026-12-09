@@ -1,0 +1,5 @@
+# Integrate this site block in the shared Caddy configuration.
+files.cozyweb.cloud {
+    encode gzip
+    reverse_proxy filebrowser:80
+}
